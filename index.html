@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do App</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      width: 360px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .input-section {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #667eea;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #667eea;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    ul {
+      margin-top: 20px;
+      list-style: none;
+    }
+
+    li {
+      background: #f4f4f4;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    li:hover {
+      transform: scale(1.02);
+    }
+
+    .task-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .task-text {
+      flex: 1;
+      color: #333;
+    }
+
+    /* Professional completed style (no line-through) */
+    .completed {
+      opacity: 0.5;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #888;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .delete-btn:hover {
+      color: red;
+    }
+
+    #emptyMsg {
+      text-align: center;
+      color: gray;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>To-Do List</h2>
+
+  <div class="input-section">
+    <input id="taskInput" placeholder="Enter task...">
+    <button onclick="addTask()">Add</button>
+  </div>
+
+  <ul id="list"></ul>
+
+  <p id="emptyMsg">No tasks yet</p>
+</div>
+
+<script>
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let list = document.getElementById("list");
+  let emptyMsg = document.getElementById("emptyMsg");
+
+  if (input.value.trim() === "") return;
+
+  emptyMsg.style.display = "none";
+
+  let li = document.createElement("li");
+
+  li.innerHTML = `
+    <label class="task-label">
+      <input type="checkbox" onchange="toggleComplete(this)">
+      <span class="task-text">${input.value}</span>
+      <button class="delete-btn" onclick="deleteTask(this)">✕</button>
+    </label>
+  `;
+
+  list.appendChild(li);
+  input.value = "";
+}
+
+function toggleComplete(checkbox) {
+  const text = checkbox.nextElementSibling;
+  text.classList.toggle("completed");
+}
+
+function deleteTask(button) {
+  let list = document.getElementById("list");
+  let emptyMsg = document.getElementById("emptyMsg");
+
+  button.parentElement.parentElement.remove();
+
+  if (list.children.length === 0) {
+    emptyMsg.style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
